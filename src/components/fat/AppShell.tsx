@@ -1,9 +1,10 @@
-import { useRouterState } from "@tanstack/react-router";
-import { Bell, ChevronDown, Map, Menu, Search, X } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Bell, Building2, ChevronDown, Landmark, Map, Menu, Search, ShieldCheck, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
-import { APP_NAME, allNodes, financeTree, getNode } from "@/lib/fat/tree";
+import { ENTERPRISE_DOMAIN_NAME, ENTERPRISE_DOMAIN_ROUTE, ENTERPRISE_SYSTEMS, GOVERNANCE_SYSTEM_ROUTE } from "@/lib/enterprise/systems";
+import { allNodes, financeTree, getNode } from "@/lib/fat/tree";
 import { hydrateStore } from "@/lib/fmd/store";
 import { cn } from "@/lib/utils";
 import { FinanceTree, searchTree } from "./FinanceTree";
@@ -18,6 +19,8 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const path = useCurrentPath();
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [query, setQuery] = useState("");
+  const financeActive = path === "/" || path === "/map" || !!getNode(path);
+  const governanceActive = path === GOVERNANCE_SYSTEM_ROUTE;
 
   // Expand the ancestors of the active node.
   useEffect(() => {
@@ -53,16 +56,44 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="flex h-12 items-center gap-2 border-b border-sidebar-border px-3">
-          <span className="grid size-7 place-items-center rounded-sm bg-primary font-mono text-[11px] font-bold text-primary-foreground">
-            FAT
+        <div className="flex h-14 items-center gap-2 border-b border-sidebar-border px-3">
+          <span className="grid size-7 shrink-0 place-items-center rounded-sm bg-primary font-mono text-[9px] font-bold text-primary-foreground">
+            EMB
           </span>
-          <NodeLink path="/" className="truncate text-sm font-semibold" onClick={onClose}>
-            {APP_NAME}
-          </NodeLink>
+          <Link
+            to={ENTERPRISE_DOMAIN_ROUTE}
+            className={cn("min-w-0 flex-1 text-[11px] leading-4 font-semibold", path === ENTERPRISE_DOMAIN_ROUTE && "text-primary")}
+            onClick={onClose}
+          >
+            {ENTERPRISE_DOMAIN_NAME}
+          </Link>
           <button className="ml-auto lg:hidden" onClick={onClose} aria-label="Close navigation">
             <X className="size-4" />
           </button>
+        </div>
+        <div className="border-b border-sidebar-border p-2">
+          <p className="px-2 pb-1 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase">Enterprise systems</p>
+          <nav aria-label="Enterprise systems" className="space-y-px">
+            {ENTERPRISE_SYSTEMS.map((system) => {
+              const Icon = system.id === "finance" ? Landmark : ShieldCheck;
+              const active = system.id === "finance" ? financeActive : governanceActive;
+              return (
+                <Link
+                  key={system.id}
+                  to={system.route}
+                  onClick={onClose}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex min-h-9 items-center gap-2 rounded-sm px-2 py-1 text-xs leading-4 hover:bg-sidebar-accent",
+                    active && "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
+                  )}
+                >
+                  <Icon className="size-3.5 shrink-0" aria-hidden />
+                  <span className="min-w-0">{system.name}</span>
+                </Link>
+              );
+            })}
+          </nav>
         </div>
         <div className="border-b border-sidebar-border p-2">
           <NodeLink
@@ -76,12 +107,12 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
             <Map className="size-3.5" aria-hidden /> Global Finance Map
           </NodeLink>
           <label className="relative mt-2 block">
-            <span className="sr-only">Filter navigation</span>
+            <span className="sr-only">Filter Finance navigation</span>
             <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter navigation"
+              placeholder="Filter Finance navigation"
               className="h-7 w-full rounded-sm border border-input bg-background pr-2 pl-7 text-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             />
           </label>
@@ -98,7 +129,7 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
           />
         </div>
         <div className="border-t border-sidebar-border px-3 py-2 text-[11px] text-muted-foreground">
-          {allNodes().length} canonical nodes · Prototype phase 1
+          Finance system · {allNodes().length} canonical nodes
         </div>
       </aside>
     </>
@@ -118,7 +149,7 @@ function GlobalSearch() {
   return (
     <div className="relative w-full max-w-sm">
       <label className="relative block">
-        <span className="sr-only">Search the finance map</span>
+        <span className="sr-only">Search Finance modules and capabilities</span>
         <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
         <input
           value={q}
@@ -128,7 +159,7 @@ function GlobalSearch() {
           }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
-          placeholder="Search modules and capabilities"
+          placeholder="Search Finance modules and capabilities"
           className="h-8 w-full rounded-sm border border-input bg-background pr-2 pl-8 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         />
       </label>
@@ -161,7 +192,7 @@ function TopHeader({ onMenu }: { onMenu: () => void }) {
       <button className="lg:hidden" onClick={onMenu} aria-label="Open navigation">
         <Menu className="size-4" />
       </button>
-      <span className="hidden text-sm font-semibold xl:inline">{APP_NAME}</span>
+      <span className="hidden text-sm font-semibold xl:inline">{ENTERPRISE_DOMAIN_NAME}</span>
       <span className="hidden h-5 w-px bg-border xl:inline" aria-hidden />
       <button
         type="button"

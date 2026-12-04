@@ -14,6 +14,8 @@ export const Route = createFileRoute("/map")({
       { name: "description", content: "Interactive map of every module, submodule and capability in Finance Accounting Treasury." },
       { property: "og:title", content: `Global Finance Map — ${APP_NAME}` },
       { property: "og:description", content: "Explore the complete canonical Finance Accounting Treasury tree." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: MapPage,

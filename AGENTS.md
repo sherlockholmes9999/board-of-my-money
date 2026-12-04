@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep repeatable Financial Master Data browser acceptance checks in `scripts/fmd_crud/run_crud.py`; use an isolated browser context so test records never touch the user's preview storage.
+- Keep enterprise-system navigation in a separate registry around the canonical Finance tree so the parent domain does not change Finance routes, data, or internal hierarchy.

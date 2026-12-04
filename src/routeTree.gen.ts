@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
+import { Route as EnterpriseManagementBackofficeRouteImport } from './routes/enterprise-management-backoffice'
+import { Route as GovernanceAuthorityPolicyRouteImport } from './routes/governance-authority-policy'
 import { Route as MapRouteImport } from './routes/map'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +25,18 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnterpriseManagementBackofficeRoute =
+  EnterpriseManagementBackofficeRouteImport.update({
+    id: '/enterprise-management-backoffice',
+    path: '/enterprise-management-backoffice',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GovernanceAuthorityPolicyRoute =
+  GovernanceAuthorityPolicyRouteImport.update({
+    id: '/governance-authority-policy',
+    path: '/governance-authority-policy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MapRoute = MapRouteImport.update({
   id: '/map',
   path: '/map',
@@ -32,30 +46,54 @@ const MapRoute = MapRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/enterprise-management-backoffice': typeof EnterpriseManagementBackofficeRoute
+  '/governance-authority-policy': typeof GovernanceAuthorityPolicyRoute
   '/map': typeof MapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/enterprise-management-backoffice': typeof EnterpriseManagementBackofficeRoute
+  '/governance-authority-policy': typeof GovernanceAuthorityPolicyRoute
   '/map': typeof MapRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/enterprise-management-backoffice': typeof EnterpriseManagementBackofficeRoute
+  '/governance-authority-policy': typeof GovernanceAuthorityPolicyRoute
   '/map': typeof MapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$' | '/map'
+  fullPaths:
+    | '/'
+    | '/$'
+    | '/enterprise-management-backoffice'
+    | '/governance-authority-policy'
+    | '/map'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/map'
-  id: '__root__' | '/' | '/$' | '/map'
+  to:
+    | '/'
+    | '/$'
+    | '/enterprise-management-backoffice'
+    | '/governance-authority-policy'
+    | '/map'
+  id:
+    | '__root__'
+    | '/'
+    | '/$'
+    | '/enterprise-management-backoffice'
+    | '/governance-authority-policy'
+    | '/map'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
+  EnterpriseManagementBackofficeRoute: typeof EnterpriseManagementBackofficeRoute
+  GovernanceAuthorityPolicyRoute: typeof GovernanceAuthorityPolicyRoute
   MapRoute: typeof MapRoute
 }
 
@@ -75,6 +113,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/enterprise-management-backoffice': {
+      id: '/enterprise-management-backoffice'
+      path: '/enterprise-management-backoffice'
+      fullPath: '/enterprise-management-backoffice'
+      preLoaderRoute: typeof EnterpriseManagementBackofficeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/governance-authority-policy': {
+      id: '/governance-authority-policy'
+      path: '/governance-authority-policy'
+      fullPath: '/governance-authority-policy'
+      preLoaderRoute: typeof GovernanceAuthorityPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/map': {
       id: '/map'
       path: '/map'
@@ -88,6 +140,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
+  EnterpriseManagementBackofficeRoute: EnterpriseManagementBackofficeRoute,
+  GovernanceAuthorityPolicyRoute: GovernanceAuthorityPolicyRoute,
   MapRoute: MapRoute,
 }
 export const routeTree = rootRouteImport

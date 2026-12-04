@@ -12,6 +12,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Finance Accounting Treasury prototype: module navigation and Financial Master Data." },
       { property: "og:title", content: `${APP_NAME} — Enterprise Finance Workspace` },
       { property: "og:description", content: "Navigate the finance architecture and maintain financial master data." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
