@@ -15,12 +15,16 @@ function useCurrentPath() {
   return pathname.replace(/\/$/, "") || "/";
 }
 
+function isFinancePath(path: string) {
+  return path === "/" || path === "/map" || !!getNode(path);
+}
+
 function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const path = useCurrentPath();
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [query, setQuery] = useState("");
-  const financeActive = path === "/" || path === "/map" || !!getNode(path);
-  const governanceActive = path === GOVERNANCE_SYSTEM_ROUTE;
+  const financeActive = isFinancePath(path);
+  const governanceActive = path === GOVERNANCE_SYSTEM_ROUTE || path.startsWith(`${GOVERNANCE_SYSTEM_ROUTE}/`);
 
   // Expand the ancestors of the active node.
   useEffect(() => {
@@ -95,42 +99,46 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
             })}
           </nav>
         </div>
-        <div className="border-b border-sidebar-border p-2">
-          <NodeLink
-            path="/map"
-            onClick={onClose}
-            className={cn(
-              "flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-sidebar-accent",
-              path === "/map" && "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
-            )}
-          >
-            <Map className="size-3.5" aria-hidden /> Global Finance Map
-          </NodeLink>
-          <label className="relative mt-2 block">
-            <span className="sr-only">Filter Finance navigation</span>
-            <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter Finance navigation"
-              className="h-7 w-full rounded-sm border border-input bg-background pr-2 pl-7 text-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            />
-          </label>
-        </div>
-        <div className="scroll-slim flex-1 overflow-y-auto p-2">
-          <FinanceTree
-            nodes={financeTree}
-            expanded={expanded}
-            onToggle={toggle}
-            activePath={path}
-            visible={visible}
-            dense
-            onNavigate={onClose}
-          />
-        </div>
-        <div className="border-t border-sidebar-border px-3 py-2 text-[11px] text-muted-foreground">
-          Finance system · {allNodes().length} canonical nodes
-        </div>
+        {financeActive ? (
+          <>
+            <div className="border-b border-sidebar-border p-2">
+              <NodeLink
+                path="/map"
+                onClick={onClose}
+                className={cn(
+                  "flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-sidebar-accent",
+                  path === "/map" && "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary",
+                )}
+              >
+                <Map className="size-3.5" aria-hidden /> Global Finance Map
+              </NodeLink>
+              <label className="relative mt-2 block">
+                <span className="sr-only">Filter Finance navigation</span>
+                <Search className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Filter Finance navigation"
+                  className="h-7 w-full rounded-sm border border-input bg-background pr-2 pl-7 text-xs focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                />
+              </label>
+            </div>
+            <div className="scroll-slim flex-1 overflow-y-auto p-2">
+              <FinanceTree
+                nodes={financeTree}
+                expanded={expanded}
+                onToggle={toggle}
+                activePath={path}
+                visible={visible}
+                dense
+                onNavigate={onClose}
+              />
+            </div>
+            <div className="border-t border-sidebar-border px-3 py-2 text-[11px] text-muted-foreground">
+              Finance system · {allNodes().length} canonical nodes
+            </div>
+          </>
+        ) : null}
       </aside>
     </>
   );
@@ -186,7 +194,7 @@ function GlobalSearch() {
   );
 }
 
-function TopHeader({ onMenu }: { onMenu: () => void }) {
+function TopHeader({ onMenu, showFinanceSearch }: { onMenu: () => void; showFinanceSearch: boolean }) {
   return (
     <header className="sticky top-0 z-30 flex h-12 items-center gap-3 border-b border-border bg-background/95 px-3 backdrop-blur lg:px-5">
       <button className="lg:hidden" onClick={onMenu} aria-label="Open navigation">
@@ -204,7 +212,7 @@ function TopHeader({ onMenu }: { onMenu: () => void }) {
         <ChevronDown className="size-3" aria-hidden />
       </button>
       <div className="flex flex-1 justify-end md:justify-center">
-        <GlobalSearch />
+        {showFinanceSearch ? <GlobalSearch /> : null}
       </div>
       <button type="button" className="relative grid size-8 place-items-center rounded-sm hover:bg-muted" aria-label="Notifications">
         <Bell className="size-4" />
@@ -222,12 +230,13 @@ function TopHeader({ onMenu }: { onMenu: () => void }) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
+  const path = useCurrentPath();
   useEffect(() => hydrateStore(), []);
   return (
     <div className="flex min-h-screen bg-background">
       <Sidebar open={menu} onClose={() => setMenu(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopHeader onMenu={() => setMenu(true)} />
+        <TopHeader onMenu={() => setMenu(true)} showFinanceSearch={isFinancePath(path)} />
         <main className="min-w-0 flex-1">{children}</main>
       </div>
     </div>

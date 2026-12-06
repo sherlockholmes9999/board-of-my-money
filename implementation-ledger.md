@@ -11,12 +11,12 @@
 
 ## Iteration 1 — Parent domain integration
 
-- **Status:** In progress.
-- **Completion date:** Pending.
-- **Credit budget supplied:** 3 credits.
-- **Estimated consumption:** 1–2 credits; estimates only.
-- **Actual consumption:** Not visible yet.
-- **Scope:** Add Enterprise Management & Backoffice as the parent navigation entry, preserve Finance routes and internal hierarchy, and add Governance Authority Policy as a sibling system with an initial landing page.
-- **Files changed:** Pending.
-- **Verification:** Pending.
-- **Next:** Iteration 2 — register the canonical Governance hierarchy.
+- **Status:** Complete.
+- **Completion date:** 2026-12-06.
+- **Credit budgets supplied:** 3 credits for the initial integration session; 5 credits for this completion and verification session.
+- **Estimated consumption:** 1–2 credits for the initial integration; about 1 credit for the sidebar separation and regression checks. Estimates only.
+- **Actual consumption and remaining credits:** Not visible.
+- **Scope:** Add Enterprise Management & Backoffice as the parent, preserve Finance routes and internal hierarchy, and add Governance Authority Policy as a sibling with an initial landing page. Keep Finance-only navigation and search on Finance pages, not on the parent or Governance pages.
+- **Files changed:** `src/lib/enterprise/systems.ts`; `src/routes/enterprise-management-backoffice.tsx`; `src/routes/governance-authority-policy.tsx`; `src/components/fat/AppShell.tsx`; `src/routes/index.tsx`; `src/routes/map.tsx`; `src/routes/$.tsx`; `AGENTS.md`; `roadmap.md`; `implementation-ledger.md`.
+- **Verification:** Build OK. Isolated Playwright check passed for the parent page, Governance landing, Finance home, and `/map`; Finance navigation/search were absent on the parent and Governance pages and preserved on Finance pages, Governance showed its active state, and there were no browser page errors. The full FMD acceptance suite had also passed after the initial integration.
+- **Next:** Iteration 2 — register the canonical Governance hierarchy in a separately authorized session.

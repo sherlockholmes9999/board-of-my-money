@@ -6,7 +6,7 @@
 - [x] Security package update
 - [x] Phase 3: Run persisted browser acceptance checks for all 20 FMD pages and six area routes; fix and rerun failures
 - [x] Enterprise Iteration 0: baseline audit and preservation strategy
-- [ ] Enterprise Iteration 1: parent domain and sibling-system navigation
+- [x] Enterprise Iteration 1: parent domain and sibling-system navigation
 - [ ] Enterprise Iteration 2: register the canonical Governance hierarchy
 - [ ] Enterprise Iteration 3: Governance navigation and page shell
 - [ ] Enterprise Iterations 4–8: implement the five Governance branches
