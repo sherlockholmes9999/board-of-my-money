@@ -20,3 +20,14 @@
 - **Files changed:** `src/lib/enterprise/systems.ts`; `src/routes/enterprise-management-backoffice.tsx`; `src/routes/governance-authority-policy.tsx`; `src/components/fat/AppShell.tsx`; `src/routes/index.tsx`; `src/routes/map.tsx`; `src/routes/$.tsx`; `AGENTS.md`; `roadmap.md`; `implementation-ledger.md`.
 - **Verification:** Build OK. Isolated Playwright check passed for the parent page, Governance landing, Finance home, and `/map`; Finance navigation/search were absent on the parent and Governance pages and preserved on Finance pages, Governance showed its active state, and there were no browser page errors. The full FMD acceptance suite had also passed after the initial integration.
 - **Next:** Iteration 2 — register the canonical Governance hierarchy in a separately authorized session.
+
+## Iteration 2 — Governance hierarchy registration
+
+- **Status:** Complete.
+- **Completion date:** 2026-12-08.
+- **Credit budget supplied:** 5 credits for this iteration; actual consumption is not visible.
+- **Estimated consumption:** 2–3 credits. Estimate only.
+- **Scope:** Register the exact 420-node Governance Authority Policy hierarchy in a dedicated tree, with stable IDs, unique routes, source order, node metadata, and parent links; keep Finance data and behavior unchanged.
+- **Files changed:** `src/lib/enterprise/governance-tree.ts`; `scripts/governance_hierarchy/canonical-tree.txt`; `scripts/governance_hierarchy/validate.ts`; `AGENTS.md`; `roadmap.md`; `implementation-ledger.md`.
+- **Verification:** Compared all 420 fixture rows byte-for-byte by line and order with the hierarchy in the supplied implementation brief. The validator passed for exact node count, unique IDs and routes, valid type/level mapping, source order, parent links, lookup indexes, and the single Governance root. Type counts matched the brief: 1 EnterpriseSystem, 5 EnterpriseModules, 27 EnterpriseSubModules, 96 EnterpriseLeaves, and 291 EnterpriseSubLeaves. No Governance navigation or page layouts were added; Finance files were not changed in this iteration.
+- **Next:** Iteration 3 — Governance navigation and page shell.
